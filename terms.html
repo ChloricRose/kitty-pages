@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en"><head><title>Kitty: terms of use</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<style>
+:root{color-scheme:light dark;--bg:#fff8f5;--fg:#241a17;--soft:#6b5b55;--main:#b3422a;--on:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#0f0e10;--fg:#f1edf2;--soft:#b3abb8;--main:#ff8768;--on:#3a0b02}}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 system-ui,sans-serif}
+main{max-width:40rem;margin:0 auto;padding:2rem 1.25rem 4rem}
+h1{line-height:1.2}h2{margin-top:2rem;font-size:1.2rem}.soft{color:var(--soft)}a{color:var(--main)}
+#back{display:none;margin:0 0 2.5rem;padding:1.25rem;border:2px solid var(--main);border-radius:1.25rem}
+#back a{display:block;margin-top:1rem;padding:1rem;border-radius:2rem;background:var(--main);color:var(--on);text-align:center;text-decoration:none;font-weight:600}
+</style>
+</head><body><main>
+<div id="back"><strong id="said">Your bank has answered.</strong> One last step: go back to Kitty.<a id="open" href="#">Back to Kitty</a></div>
+<h1>Kitty: terms of use</h1>
+<p class="soft">Last updated: 29 December 2026</p>
+<p>Kitty is a personal money app for Android. These terms are about its optional connection with a bank.</p>
+<h2>Who can use it</h2>
+<p>This connection is for the personal, non-commercial use of the person who made Kitty, with their own accounts. It is not offered to anybody else.</p>
+<h2>What it does</h2>
+<p>With your permission, Kitty reads the balance and the movements of the accounts you choose, and shows them in the app on your phone. It cannot make payments, move money or change anything at your bank.</p>
+<h2>How the permission works</h2>
+<p>The connection is made through <a href="https://enablebanking.com">Enable Banking Oy</a>, a registered account information service provider in Finland. You log in on your bank's own page. Kitty never sees or asks for your bank password. The permission ends by itself, usually after up to 180 days, and you can end it earlier in Kitty or on <a href="https://enablebanking.com/data-sharing-consents/">Enable Banking's page</a>.</p>
+<h2>No guarantee</h2>
+<p>Kitty is provided as it is and free of charge. Movements may arrive late or be missing. Your bank's own app is always the right source for your balance. Kitty gives no financial advice. Nothing here limits the rights the law gives you.</p>
+<h2>Contact</h2>
+<p>Juan Felipe Vicente, Spain. <a href="mailto:lucadixtomanero@gmail.com">lucadixtomanero@gmail.com</a>. See also the <a href="privacy.html">privacy policy</a>.</p>
+</main>
+<script>
+// The bank sends the browser back here. The answer is only handed to Kitty on this phone, and is taken out of the address at once.
+(function () {
+  var q = new URLSearchParams(location.search), out = new URLSearchParams();
+  if (!q.get('state') || !(q.get('code') || q.get('error'))) return;
+  ['state', 'code', 'error'].forEach(function (k) { if (q.get(k)) out.set(k, q.get(k)); });
+  document.getElementById('open').href = 'intent://bank?' + out.toString().replace(/\+/g, '%20') + '#Intent;scheme=kitty;package=app.paytest;end';
+  if (q.get('error')) document.getElementById('said').textContent = 'Your bank did not give its permission.';
+  document.getElementById('back').style.display = 'block';
+  history.replaceState(null, '', location.pathname);
+})();
+</script>
+</body></html>

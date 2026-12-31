@@ -32,7 +32,8 @@ h1{line-height:1.2}h2{margin-top:2rem;font-size:1.2rem}.soft{color:var(--soft)}a
   var q = new URLSearchParams(location.search), out = new URLSearchParams();
   if (!q.get('state') || !(q.get('code') || q.get('error'))) return;
   ['state', 'code', 'error'].forEach(function (k) { if (q.get(k)) out.set(k, q.get(k)); });
-  document.getElementById('open').href = 'intent://bank?' + out.toString().replace(/\+/g, '%20') + '#Intent;scheme=kitty;package=app.paytest;end';
+  var to = 'bank?' + out.toString().replace(/\+/g, '%20');
+  document.getElementById('open').href = /iPhone|iPad/.test(navigator.userAgent) ? 'kitty://' + to : 'intent://' + to + '#Intent;scheme=kitty;package=app.paytest;end';
   if (q.get('error')) document.getElementById('said').textContent = 'Your bank did not give its permission.';
   document.getElementById('back').style.display = 'block';
   history.replaceState(null, '', location.pathname);
